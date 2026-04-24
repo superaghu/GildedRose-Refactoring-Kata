@@ -4,7 +4,7 @@ public enum ItemType {
     AGED_BRIE(new AgedBrieUpdater()),
     SULFURAS(new SulfurasUpdater()),
     BACKSTAGE_PASS(new BackstagePassUpdater()),
-    CONJURED(new NormalItemUpdater()),
+    CONJURED(new ConjuredItemUpdater()),
     NORMAL(new NormalItemUpdater());
 
     private final UpdateStrategy strategy;

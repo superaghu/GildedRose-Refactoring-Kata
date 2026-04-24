@@ -216,17 +216,17 @@ class GildedRoseTest {
     class ConjuredItems {
 
         @Test
-        void currentlyDegradesSameAsNormalBeforeSellBy() {
+        void degradesTwiceAsFastBeforeSellBy() {
             Item item = updateItem("Conjured Mana Cake", 3, 6);
             assertEquals(2, item.sellIn);
-            assertEquals(5, item.quality);
+            assertEquals(4, item.quality);
         }
 
         @Test
-        void currentlyDegradesSameAsNormalAfterSellBy() {
+        void degradesTwiceAsFastAfterSellBy() {
             Item item = updateItem("Conjured Mana Cake", 0, 6);
             assertEquals(-1, item.sellIn);
-            assertEquals(4, item.quality);
+            assertEquals(2, item.quality);
         }
 
         @Test
@@ -234,6 +234,27 @@ class GildedRoseTest {
             Item item = updateItem("Conjured Mana Cake", -1, 0);
             assertEquals(-2, item.sellIn);
             assertEquals(0, item.quality);
+        }
+
+        @Test
+        void qualityNeverGoesNegativeWithSmallQualityBeforeSellBy() {
+            Item item = updateItem("Conjured Mana Cake", 3, 1);
+            assertEquals(2, item.sellIn);
+            assertEquals(0, item.quality);
+        }
+
+        @Test
+        void qualityNeverGoesNegativeWithSmallQualityAfterSellBy() {
+            Item item = updateItem("Conjured Mana Cake", 0, 3);
+            assertEquals(-1, item.sellIn);
+            assertEquals(0, item.quality);
+        }
+
+        @Test
+        void anyConjuredPrefixWorks() {
+            Item item = updateItem("Conjured Sword", 5, 10);
+            assertEquals(4, item.sellIn);
+            assertEquals(8, item.quality);
         }
     }
 
@@ -281,7 +302,7 @@ class GildedRoseTest {
             assertEquals("Backstage passes to a TAFKAL80ETC concert, 14, 21", items[5].toString());
             assertEquals("Backstage passes to a TAFKAL80ETC concert, 9, 50", items[6].toString());
             assertEquals("Backstage passes to a TAFKAL80ETC concert, 4, 50", items[7].toString());
-            assertEquals("Conjured Mana Cake, 2, 5", items[8].toString());
+            assertEquals("Conjured Mana Cake, 2, 4", items[8].toString());
         }
     }
 }

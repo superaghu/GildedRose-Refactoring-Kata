@@ -58,6 +58,11 @@ class ItemTypeTest {
     }
 
     @Test
+    void conjuredStrategyIsCorrectType() {
+        assertTrue(ItemType.CONJURED.strategy() instanceof ConjuredItemUpdater);
+    }
+
+    @Test
     void normalStrategyIsCorrectType() {
         assertTrue(ItemType.NORMAL.strategy() instanceof NormalItemUpdater);
     }
